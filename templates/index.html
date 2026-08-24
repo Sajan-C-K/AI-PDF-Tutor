@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PDF AI Tutor Chat</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🤖 PDF AI Tutor</h1>
+    <p class="subtitle">Upload a PDF and ask questions to learn interactively</p>
+
+    {% if error %}
+        <div class="error-box">
+            <strong>⚠️ Error:</strong> {{ error }}
+        </div>
+    {% endif %}
+
+    <div class="form-section">
+        <h2>Upload Document & Ask Questions</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="pdf">Select PDF File:</label>
+                <input type="file" name="pdf" id="pdf" accept=".pdf">
+            </div>
+            
+            <div class="form-group">
+                <label for="question">Your Question:</label>
+                <input type="text" name="question" id="question"
+                       placeholder="Ask your question about the PDF..."
+                       required>
+            </div>
+            
+            <button type="submit" class="btn-primary">Ask AI Tutor</button>
+        </form>
+    </div>
+
+    <hr>
+
+    {% if answer %}
+    <div class="results-section">
+        <div class="card answer-card">
+            <h3>📚 AI Answer</h3>
+            <p>{{ answer }}</p>
+        </div>
+
+        {% if example %}
+        <div class="card example-card">
+            <h3>💡 Real-World Example</h3>
+            <p>{{ example }}</p>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    {% if pdf_loaded %}
+    <div class="status-box">
+        ✅ PDF loaded successfully. You can ask multiple questions about it.
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
